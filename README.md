@@ -19,6 +19,13 @@ The frontend server can be any well-known reverse proxy that is able to route HT
 
 The Naïve server here works as a forward proxy and a packet length padding layer. Caddy forwardproxy is also a forward proxy but it lacks a padding layer. A [fork](https://github.com/klzgrad/forwardproxy) adds the NaïveProxy padding layer to forwardproxy, combining both in one.
 
+## Experimental Cloudflare transport
+
+An isolated [Cloudflare Workers + real-Chromium WebSocket prototype](experimental/cloudflare/README.md)
+is available with a local SOCKS5 bridge. It is **not compatible with the NaïveProxy wire protocol**,
+requires an exact destination allowlist, and has **no measured censorship-resistance or
+indistinguishability guarantees**. The original client and build remain unchanged.
+
 ## Download NaïveProxy
 
 Download [here](https://github.com/klzgrad/naiveproxy/releases/latest). Supported platforms include: Windows, Android (with [Exclave](https://github.com/dyhkwong/Exclave), [husi](https://github.com/xchacha20-poly1305/husi), [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid)), Linux, Mac OS, and OpenWrt ([support status](https://github.com/klzgrad/naiveproxy/wiki/OpenWrt-Support)).

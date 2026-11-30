@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naive-websocket-experiment",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "vars": {
+    // Exact domains only. Empty means deny all. No wildcards or IP literals.
+    "ALLOWED_HOSTS": "",
+    "ALLOWED_PORTS": "443"
+  }
+  // Set the secret separately: npx wrangler secret put TUNNEL_TOKEN
+}
