@@ -1,0 +1,42 @@
+name: Cloudflare experiment
+
+on:
+  push:
+    paths:
+      - 'experimental/cloudflare/**'
+      - '.github/workflows/cloudflare-experiment.yml'
+  pull_request:
+    paths:
+      - 'experimental/cloudflare/**'
+      - '.github/workflows/cloudflare-experiment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experimental/cloudflare
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: experimental/cloudflare/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npx playwright-core install --with-deps chromium
+      - name: Real Chromium integration test
+        env:
+          # Explicitly limited to this disposable CI runner.
+          CHROME_NO_SANDBOX: '1'
+        run: |
+          export CHROME_PATH="$(node --input-type=module -e "import { chromium } from 'playwright-core'; console.log(chromium.executablePath())")"
+          npm run test:browser
